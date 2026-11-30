@@ -43,7 +43,7 @@
         {% elsif post.collection == 'publications' and post.category == 'manuscripts' %}
           <p><i>{{ post.venue }}</i>, {{ post.date | date: "%Y" }}</p>
         {% elsif post.collection == 'publications' and post.category == 'preprints' %}
-          <p><i>{{ post.venue }}</i>, {{ post.date | date: "%Y" }}</p>
+          {% if post.venue %}<p><i>{{ post.venue }}</i>, {{ post.date | date: "%Y" }}</p>{% endif %}
         {% elsif post.collection == 'publications' %}
           <p>Published in <i>{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif post.date %}

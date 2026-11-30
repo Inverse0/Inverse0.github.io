@@ -39,7 +39,7 @@ layout: default
         {% elsif page.collection == 'publications' and page.category == 'manuscripts' %}
           <p><i>{{ page.venue }}</i>, {{ page.date | date: "%Y" }}</p>
         {% elsif page.collection == 'publications' and page.category == 'preprints' %}
-          <p><i>{{ page.venue }}</i>, {{ page.date | date: "%Y" }}</p>
+          {% if page.venue %}<p><i>{{ page.venue }}</i>, {{ page.date | date: "%Y" }}</p>{% endif %}
         {% elsif page.venue and page.date %}
           <p>Published in <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif page.date %}
